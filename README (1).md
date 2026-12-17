@@ -33,7 +33,7 @@ O cliente está no app de uma agência de viagens (fictícia), decidindo se fech
 
 Na Plaid, valor positivo é saída e negativo é entrada. A Plaid é só um laboratório e não representa o Open Finance brasileiro, que em produção exige consentimento e segurança.
 
-## Configuração dos servidores MCP (Codex)
+## Configuração dos servidores MCP 
 
 ### Pluggy
 1. Configurações > MCPs > Adicionar.
