@@ -91,7 +91,4 @@ Capturas de tela do aplicativo local, com dados fictícios. Elas documentam o fu
 ### Comparação do pacote com o saldo
 ![Comparação entre o dinheiro disponível, o preço fictício do pacote e o valor restante](evidencias/chat-pacote.png)
 
-### Evidências ainda pendentes
-
-- **Contas e resumo por categoria:** adicionar capturas dessas respostas, caso sejam exigidas na entrega.
-- **Consultas MCP na IA:** adicionar uma captura das tabelas de contas e transações retornadas pela IA ao consultar o MCP. As imagens acima são do aplicativo local e não substituem essa evidência.
+.
