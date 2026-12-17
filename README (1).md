@@ -75,18 +75,7 @@ Depois da primeira versão, o visual foi revisto com base nos guias [Hallmark](h
 
 **Valores também em reais, com a conversão declarada.** Cada valor aparece em US$ e em R$, com a taxa ilustrativa informada na tela, para o cliente brasileiro entender a ordem de grandeza sem confundir com cotação real.
 
-## Evidências
-
-Capturas de tela do aplicativo local, com dados fictícios. Elas documentam o funcionamento da interface e das respostas programadas; não representam uma conexão ativa com banco, API ou servidor MCP.
-
-### Tela inicial
-![Tela inicial da Rumo Viagens, com a apresentação da Nina e sugestões de perguntas](evidencias/chat-inicial.png)
-
-### Últimas transações
-![Tabela com as cinco transações mais recentes e seus valores em dólares e reais](evidencias/chat-transacoes.png)
-
-### Saldos, dívidas e limites
-![Saldos disponíveis em contas separados de dívidas e limites de cartões](evidencias/chat-saldos.png)
+de cartões](evidencias/chat-saldos.png)
 
 ### Comparação do pacote com o saldo
 ![Comparação entre o dinheiro disponível, o preço fictício do pacote e o valor restante](evidencias/chat-pacote.png)
