@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumo Viagens · Nina</title>
+<meta name="claude:search" content="Chat de demonstração de uma agência de viagens fictícia. A assistente Nina responde sobre contas, saldos, transações e gastos com dados inventados, em dólar e real. Tem sugestões clicáveis, histórico de conversas e visual verde.">
+<style>
+:root{--brand:#0f4c3a;--brand-hover:#0a382b;--tint:#e4efea;--bg:#f7f9f8;--surface:#fff;--ink:#14201c;--muted:#4f615a;--line:#d5dfdb;--on-brand:#fff;--on-brand-line:rgb(255 255 255/.4);--shadow:0 4px 16px rgb(10 40 30/.18);--font:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow-x:clip}
+body{font:15px/1.55 var(--font);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;font-variant-numeric:tabular-nums}
+::selection{background:var(--brand);color:var(--on-brand)}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;transition:background-color .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--brand)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+header{background:var(--brand);color:var(--on-brand);padding:12px 16px;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+header :focus-visible{outline-color:var(--on-brand)}
+header .m{width:36px;height:36px;border-radius:10px;background:var(--surface);color:var(--brand);display:grid;place-items:center;font-weight:700}
+header b{font-size:18px}
+header .s{font-size:13px;flex:1;min-width:200px}
+header button{background:transparent;color:var(--on-brand);border-color:var(--on-brand-line)}
+header button:hover:not(:disabled){background:var(--brand-hover);border-color:var(--on-brand)}
+main{flex:1;display:flex;min-height:0;position:relative}
+aside{width:240px;background:var(--surface);border-right:1px solid var(--line);padding:12px;overflow:auto}
+aside h2{font-size:14px;margin:4px 0 12px}
+aside button{display:block;width:100%;text-align:left;margin-bottom:4px;border-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside button[aria-current=true]{background:var(--tint)}
+.chat{flex:1;display:flex;flex-direction:column;min-width:0}
+#log{flex:1;overflow:auto;padding:24px 16px 8px}
+.msg{max-width:720px;margin:0 auto 24px;display:flex}
+.msg>div{min-width:0;width:100%}
+.msg.u{justify-content:flex-end}
+.msg.u>div{width:auto;max-width:85%;background:var(--brand);color:var(--on-brand);border-radius:16px 16px 4px 16px;padding:8px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg p{margin:0 0 8px;max-width:68ch}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0 16px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--tint);font-weight:600}
+.brl{display:block;color:var(--muted);font-size:13px;white-space:nowrap}
+.bar{height:8px;background:var(--brand);border-radius:4px;margin-top:7px}
+.note{color:var(--muted);font-size:13px}
+.dock{border-top:1px solid var(--line);background:var(--surface);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#sug{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;max-width:724px;margin:auto}
+#sug button{white-space:nowrap;background:var(--tint);border-color:transparent;font-size:14px}
+form{display:flex;gap:8px;max-width:720px;margin:auto}
+textarea{flex:1;resize:none;border:1px solid var(--muted);border-radius:10px;padding:8px 12px;background:var(--surface);caret-color:var(--brand);min-width:0}
+#send{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+#send:hover:not(:disabled){background:var(--brand-hover)}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+@media(max-width:700px){aside{position:absolute;inset:0 auto 0 0;z-index:2;display:none;box-shadow:var(--shadow)}aside.open{display:block}}
+@media(max-width:700px){header .s{order:3;flex-basis:100%}header b{flex:1}.x{display:none}}
+@media(min-width:701px){#hb{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="m">R</span><b>Rumo Viagens</b><span class="s">Demonstração com dados fictícios. Referência: 17/12/2026.</span><button id="hb" aria-controls="side" aria-expanded="false">Histórico</button><button id="new" aria-label="Nova conversa">Nova<span class="x"> conversa</span></button></header>
+<main>
+<aside id="side"><h2>Histórico</h2><div id="hist"></div></aside>
+<section class="chat">
+<div id="log" aria-live="polite"></div>
+<div class="dock">
+<div id="sug"></div>
+<form id="f"><textarea id="in" rows="2" maxlength="300" placeholder="Pergunte à Nina…" aria-label="Mensagem"></textarea><button id="send" disabled>Enviar</button></form>
+<footer>Modo local, sem conexão com banco ou API. Taxa ilustrativa: US$ 1 = R$ 5,00 (não é cotação de mercado).</footer>
+</div>
+</section>
+</main>
+<script>
+const RATE=5, PKG=250;
+const ACC=[
+ {n:'Plaid Checking',t:'Corrente',bal:110,av:100,k:'cash'},
+ {n:'Plaid Saving',t:'Poupança',bal:210,av:200,k:'cash'},
+ {n:'Plaid Credit Card',t:'Cartão',bal:410,av:null,k:'card'},
+ {n:'Plaid Business Credit Card',t:'Cartão empresarial',bal:5020,av:4980,k:'card'}];
+const C='Plaid Checking', K='Plaid Credit Card';
+const TX=[
+ ['2026-12-14','Uber',C,6.33,'Transporte'],['2026-12-10','Mercado Exemplo',K,45.2,'Alimentação'],
+ ['2026-12-05','Aluguel Exemplo',C,500,'Aluguel e contas'],['2026-12-01','Salário Exemplo',C,-900,'Entrada'],
+ ['2026-11-25','KFC',K,18.5,'Alimentação'],['2026-11-18','Uber',C,7.1,'Transporte'],
+ ['2026-11-10','Transferência para poupança',C,100,'Transferência'],['2026-11-05','Aluguel Exemplo',C,500,'Aluguel e contas'],
+ ['2026-11-01','Salário Exemplo',C,-900,'Entrada'],['2026-10-22','Mercado Exemplo',K,52.8,'Alimentação'],
+ ['2026-10-15','Uber',C,5.4,'Transporte'],['2026-10-05','Aluguel Exemplo',C,500,'Aluguel e contas']];
+
+const num=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=v=>v===null?'Não informado':`US$ ${num(v)}<span class="brl">≈ R$ ${num(v*RATE)}</span>`;
+const sum=a=>Math.round(a.reduce((s,t)=>s+Math.abs(t[3]),0)*100)/100;
+const date=d=>d.split('-').reverse().join('/');
+const table=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(l=>`<tr>${l.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const txTable=l=>table(['Data','Descrição','Conta','Tipo','Valor'],l.map(t=>[date(t[0]),t[1],t[2],t[3]>0?'Saída':'Entrada',money(Math.abs(t[3]))]));
+const note=s=>`<p class="note">${s}</p>`;
+const HELP='<p>Posso mostrar contas, saldos, transações (por mês, conta ou categoria), resumir movimentações e comparar o pacote com o seu saldo.</p>';
+
+function accounts(){return '<p>Suas contas de teste (moeda de origem: USD):</p>'+table(['Conta','Tipo','Moeda'],ACC.map(a=>[a.n,a.t,'USD']))}
+function balances(){
+ const cash=ACC.filter(a=>a.k==='cash'),cards=ACC.filter(a=>a.k==='card');
+ return '<p><b>Dinheiro em conta</b></p>'+table(['Conta','Saldo atual','Disponível'],cash.map(a=>[a.n,money(a.bal),money(a.av)]))
+ +'<p><b>Cartões: dívida e limite (não é dinheiro seu)</b></p>'+table(['Cartão','Dívida','Limite disponível'],cards.map(a=>[a.n,money(a.bal),money(a.av)]));
+}
+function pack(){
+ const cash=ACC.filter(a=>a.k==='cash').reduce((s,a)=>s+a.av,0);
+ return '<p>Pacote fictício <b>Fim de Semana na Serra</b>:</p>'+table(['Item','Valor'],[['Dinheiro disponível (Checking + Saving)',money(cash)],['Preço do pacote',money(PKG)],['Sobraria',money(cash-PKG)]])
+ +`<p>Pelo saldo de hoje, o pacote ${cash>=PKG?'cabe':'não cabe'} no dinheiro disponível.</p>`+note('Não contei limite de cartão nem considerei contas futuras. A decisão é sua, e eu não recomendo crédito.');
+}
+function summary(list,label){
+ const out=list.filter(t=>t[3]>0),g={};
+ out.forEach(t=>(g[t[4]]=g[t[4]]||[]).push(t));
+ const rows=Object.entries(g).sort((a,b)=>sum(b[1])-sum(a[1])),max=rows.length?sum(rows[0][1]):1;
+ return `<p>Resumo ${label}:</p>`+table(['Categoria','Qtd.','Saídas',''],rows.map(([k,v])=>[k,v.length,money(sum(v)),`<div class="bar" style="width:${Math.max(4,sum(v)/max*90)}px"></div>`]))
+ +table(['Total','Valor'],[['Entradas',money(sum(list.filter(t=>t[3]<0)))],['Saídas',money(sum(out))],['Consumo (sem transferências)',money(sum(out.filter(t=>t[4]!=='Transferência')))]])
+ +note(`${list.length} registros confirmados analisados; nenhum pendente.`);
+}
+
+function answer(raw){
+ const q=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),has=r=>r.test(q);
+ if(has(/\b(pague|pagar|transfira|transferir|faca um pix|fazer um pix|emprestimo|contratar|aumentar.*limite)/))return '<p>Não faço pagamentos, transferências nem contratação de crédito. Esta demonstração é só de consulta.</p>'+HELP;
+ if(has(/\b(pacote|viagem|serra)\b|posso comprar|cabe no/))return pack();
+ if(has(/amanha|previs|futuro|investi|cotacao|\b20(1\d|2[0-5]|2[7-9])\b|janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|lazer|saude|educacao|farmacia|roupa|ontem|hoje|semana/))return '<p>Não tenho dados para responder isso. A amostra vai de 05/10 a 14/12/2026 e não faz previsões.</p>'+HELP;
+
+ let list=TX,parts=[];
+ const month=[['setembro','09'],['outubro','10'],['novembro','11'],['dezembro','12']].find(m=>q.includes(m[0]));
+ if(month){list=list.filter(t=>t[0].slice(5,7)===month[1]);parts.push('de '+month[0]+'/2026')}
+ else if(has(/30 dias/)){list=list.filter(t=>t[0]>='2026-11-18');parts.push('dos últimos 30 dias (18/11 a 17/12/2026)')}
+ else parts.push('dos últimos 90 dias (19/09 a 17/12/2026)');
+ const acc=has(/checking|corrente/)?C:has(/cartao (empresarial|business)|business/)?'Plaid Business Credit Card':has(/saving|poupanca/)&&!has(/transferenc/)?'Plaid Saving':has(/cartao|credit card/)?K:null;
+ const cat=has(/aliment|comida|mercado|kfc/)?'Alimentação':has(/transporte|uber/)?'Transporte':has(/aluguel/)?'Aluguel e contas':has(/transferenc/)?'Transferência':has(/entrada|salario|recebi/)?'Entrada':null;
+ const txq=cat||month||has(/transac|extrato|gast|moviment|resum|categoria|compras|ultim|30 dias/);
+
+ if(!txq){
+  if(has(/saldo|quanto (eu )?tenho|divida|limite|disponivel|devo/))return balances();
+  if(has(/conta/))return accounts();
+  if(has(/^\W*(oi|ola|bom dia|boa tarde|boa noite|ajuda)\b/))return '<p>Olá!</p>'+HELP;
+  return '<p>Não entendi ou não tenho esse dado.</p>'+HELP;
+ }
+ if(acc){list=list.filter(t=>t[2]===acc);parts.push('na conta '+acc)}
+ const label=parts.join(' ');
+ if(cat)list=list.filter(t=>t[4]===cat);
+ if(!list.length)return `<p>Não há transações ${cat?'de '+cat+' ':''}${label}.</p>`+HELP;
+ if(cat){
+  const total=sum(list);
+  return `<p>${cat==='Entrada'?'Você recebeu':cat==='Transferência'?'Você transferiu':'Você gastou'} <b>US$ ${num(total)}</b> (≈ R$ ${num(total*RATE)}) em ${cat.toLowerCase()} (período: ${label.replace(/^d(os|e) /,'')}).</p>`+txTable(list)+note(`${list.length} registro(s).`+(cat==='Transferência'?' Transferência não é consumo.':''));
+ }
+ if(has(/resum|categoria|quanto|gastei|gastos/))return summary(list,label);
+ const all=has(/todas|extrato/)||month||has(/30 dias/),show=all?list:list.slice(0,5);
+ return `<p>${all?'Transações':'Últimas '+show.length+' transações'} ${label}:</p>`+txTable(show)+note(`${show.length} de ${list.length} registros, todos confirmados.`);
+}
+
+const SUG=['Mostrar minhas contas','Consultar meus saldos','Ver minhas últimas transações','Quanto gastei com alimentação?','Resumir minhas movimentações','O pacote cabe no meu saldo?'];
+const KEY='rumo-conversas';
+let chats=[],cur,busy=false,timer;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))chats=s.filter(c=>c&&Array.isArray(c.q))}catch(e){}
+const $=id=>document.getElementById(id),log=$('log'),input=$('in');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(chats.slice(0,20)))}catch(e){}};
+function bubble(who,content){
+ const m=document.createElement('div'),b=document.createElement('div');m.className='msg '+who;
+ if(who==='u')b.textContent=content;else b.innerHTML=content;
+ m.append(b);log.append(m);log.scrollTop=log.scrollHeight;return m;
+}
+function reply(q){try{return answer(q)}catch(e){return '<p>Não consegui montar essa resposta. Tente novamente ou use uma sugestão.</p>'}}
+function render(){
+ clearTimeout(timer);busy=false;update();log.textContent='';
+ bubble('b','<p>Olá! Sou a <b>Nina</b>. Antes de fechar sua viagem, o que você quer entender sobre suas finanças?</p>');
+ cur.q.forEach(q=>{bubble('u',q);bubble('b',reply(q))});history();
+}
+function history(){
+ const h=$('hist');h.textContent='';
+ if(!chats.length){h.innerHTML=note('Nenhuma conversa ainda.');return}
+ chats.forEach(c=>{const b=document.createElement('button');b.textContent=c.q[0];b.setAttribute('aria-current',c===cur);b.onclick=()=>{cur=c;side(false);render()};h.append(b)});
+}
+function update(){$('send').disabled=busy||!input.value.trim();document.querySelectorAll('#sug button').forEach(b=>b.disabled=busy)}
+function send(text){
+ const q=text.trim();if(!q||busy)return false;
+ if(!chats.includes(cur))chats.unshift(cur);
+ cur.q.push(q);save();history();bubble('u',q);busy=true;update();
+ const wait=bubble('b','<p class="note">Nina está consultando…</p>');
+ timer=setTimeout(()=>{wait.remove();bubble('b',reply(q));busy=false;update()},450);
+ return true;
+}
+function fresh(){cur={q:[]};side(false);render()}
+SUG.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);$('sug').append(b)});
+$('f').onsubmit=e=>{e.preventDefault();if(send(input.value)){input.value='';update()}};
+input.oninput=update;
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
+$('new').onclick=fresh;
+const side=o=>{$('side').classList.toggle('open',o);$('hb').setAttribute('aria-expanded',o)};
+$('hb').onclick=()=>side(!$('side').classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open')){side(false);$('hb').focus()}});
+fresh();
+</script>
+</body>
+</html>
